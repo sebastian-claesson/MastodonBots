@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A .NET 9 Azure Function (v4, isolated worker) that posts the current ISO week number to a Mastodon account every Monday. The account is https://hachyderm.io/@vecka.
+A .NET 10 Azure Function (v4, isolated worker) that posts the current ISO week number to a Mastodon account every Monday. The account is https://hachyderm.io/@vecka.
 
 ## Commands
 
@@ -32,6 +32,8 @@ The status paths are resolved relative to `BaseAddress`. The Mastodon account id
 
 ## Deployment
 
-Every push to `master` builds and deploys straight to the Production slot of the `MyMastodonBots` function app (`.github/workflows/master_mymastodonbots.yml`). There is no staging slot or test step. Because of `RunOnStartup`, a deployment also runs the bot.
+Every push to `master` builds and deploys straight to the `MyMastodonBots-flex` function app (`.github/workflows/master_mymastodonbots.yml`). There is no staging slot or test step. Because of `RunOnStartup`, a deployment also runs the bot.
 
-The app is on a Linux Consumption plan, so `Azure/functions-action` uploads the package to the `github-actions-deploy` container in the `mastodonbots` storage account and points `WEBSITE_RUN_FROM_PACKAGE` at it. If the app has an `AzureWebJobsStorage` connection string, that URL is a SAS link that expires after one year, and the host then fails with 503 until the next deployment. With `AzureWebJobsStorage__accountName` instead, the app reads the package through its managed identity and nothing expires.
+The app is on a Flex Consumption plan, because Linux Consumption doesn't support .NET 10. The .NET version is set in two places that must match: `TargetFramework` and the app's runtime version (`az functionapp runtime config set`).
+
+The app reaches the `mastodonbots` storage account, for both host storage and the deployment package, through its managed identity. Don't switch it back to a connection string.
