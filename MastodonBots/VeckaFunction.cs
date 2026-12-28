@@ -26,7 +26,7 @@ namespace MastodonBots
 
             var statuses = await _mastodonService.GetStatuses();
 
-            if (!statuses.Exists(x => x.Contains(statusForCheck)))
+            if (!statuses.Exists(_dateTimeService.IsCurrentWeekStatus))
             {
                 var statusForPost = _dateTimeService.GetCurrentWeekStatusForPost();
                 await _mastodonService.AddStatus(statusForPost);
