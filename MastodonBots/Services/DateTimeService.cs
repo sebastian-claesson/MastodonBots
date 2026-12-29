@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace MastodonBots.Services
 {
-    internal class DateTimeService
+    internal class DateTimeService(TimeProvider timeProvider)
     {
         private readonly string _Text = "It is now week";
 
@@ -15,6 +15,6 @@ namespace MastodonBots.Services
         public bool IsCurrentWeekStatus(string content) =>
             Regex.IsMatch(content, $@"{Regex.Escape(GetCurrentWeekStatusForCheck())}(?!\d)");
 
-        private int GetCurrentWeek() => ISOWeek.GetWeekOfYear(DateTime.UtcNow);
+        private int GetCurrentWeek() => ISOWeek.GetWeekOfYear(timeProvider.GetUtcNow().UtcDateTime);
     }
 }

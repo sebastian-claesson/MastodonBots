@@ -14,6 +14,7 @@ namespace MastodonBots
                 .ConfigureFunctionsWorkerDefaults()
                 .ConfigureServices(s =>
                 {
+                    s.AddSingleton(TimeProvider.System);
                     s.AddSingleton<IMastodonService, MastodonService>();
 
                     s.AddOptions<ApplicationSettings>().Configure<IConfiguration>((settings, configuration) =>

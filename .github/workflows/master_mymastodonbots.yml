@@ -30,6 +30,9 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
+      - name: 'Run tests'
+        run: dotnet test --configuration Release
+
       - name: 'Publish project'
         run: dotnet publish "$PROJECT_PATH" --configuration Release --output "$OUTPUT_PATH"
 

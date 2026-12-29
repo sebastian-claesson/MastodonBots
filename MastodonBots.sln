@@ -5,6 +5,8 @@ VisualStudioVersion = 17.4.33213.308
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MastodonBots", "MastodonBots\MastodonBots.csproj", "{E0E41896-B67A-495F-9CEB-BA1EA162D74C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MastodonBots.Tests", "MastodonBots.Tests\MastodonBots.Tests.csproj", "{779E447A-53D5-4EDD-836F-4E0822C745ED}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{E0E41896-B67A-495F-9CEB-BA1EA162D74C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E0E41896-B67A-495F-9CEB-BA1EA162D74C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E0E41896-B67A-495F-9CEB-BA1EA162D74C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{779E447A-53D5-4EDD-836F-4E0822C745ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{779E447A-53D5-4EDD-836F-4E0822C745ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{779E447A-53D5-4EDD-836F-4E0822C745ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{779E447A-53D5-4EDD-836F-4E0822C745ED}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -10,11 +10,11 @@ namespace MastodonBots
         private readonly IMastodonService _mastodonService;
         private readonly DateTimeService _dateTimeService;
 
-        public VeckaFunction(ILogger<VeckaFunction> logger, IMastodonService mastodonService)
+        public VeckaFunction(ILogger<VeckaFunction> logger, IMastodonService mastodonService, TimeProvider timeProvider)
         {
             _logger = logger;
             _mastodonService = mastodonService;
-            _dateTimeService = new DateTimeService();
+            _dateTimeService = new DateTimeService(timeProvider);
         }
 
         [Function(nameof(VeckaFunction))]

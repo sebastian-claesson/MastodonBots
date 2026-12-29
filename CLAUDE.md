@@ -10,10 +10,11 @@ A .NET 11 Azure Function (v4, isolated worker) that posts the current ISO week n
 
 ```
 dotnet build                                      # from the repo root
+dotnet test                                       # all tests; one: --filter-method "*Does_not_post*"
 cd MastodonBots && func start --port 7092         # run locally; needs Azure Functions Core Tools
 ```
 
-There is no test project and no lint configuration.
+The tests run the function with a fake Mastodon service and a fixed clock, so they never post. There is no lint configuration.
 
 **Running the function can post publicly.** The timer trigger has `RunOnStartup = true`, so every host start runs the bot immediately. With a real `ApiKey` it posts to that account if the current week isn't there yet.
 
@@ -32,8 +33,8 @@ The status paths are resolved relative to `BaseAddress`. The Mastodon account id
 
 ## Deployment
 
-Every push to `master` builds and deploys straight to the `MyMastodonBots-flex` function app (`.github/workflows/master_mymastodonbots.yml`). There is no staging slot or test step. Because of `RunOnStartup`, a deployment also runs the bot.
+Every push to `master` builds and deploys straight to the `MyMastodonBots-flex` function app (`.github/workflows/master_mymastodonbots.yml`). The tests run first and stop the deployment if they fail. There is no staging slot. Because of `RunOnStartup`, a deployment also runs the bot.
 
-The app is on a Flex Consumption plan, because Linux Consumption doesn't support .NET 10 or later. The .NET version is set in two places that must match: `TargetFramework` and the app's runtime version (`az functionapp runtime config set`).
+The app is on a Flex Consumption plan, because Linux Consumption doesn't support .NET 10 or later. The .NET version must match in `TargetFramework` (both projects), `DOTNET_VERSION` in the workflow, and the app's runtime version (`az functionapp runtime config set`).
 
 The app reaches the `mastodonbots` storage account, for both host storage and the deployment package, through its managed identity. Don't switch it back to a connection string.
