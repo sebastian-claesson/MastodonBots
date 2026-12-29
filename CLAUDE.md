@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A .NET 10 Azure Function (v4, isolated worker) that posts the current ISO week number to a Mastodon account every Monday. The account is https://hachyderm.io/@vecka.
+A .NET 11 Azure Function (v4, isolated worker) that posts the current ISO week number to a Mastodon account every Monday. The account is https://hachyderm.io/@vecka.
 
 ## Commands
 
@@ -34,6 +34,6 @@ The status paths are resolved relative to `BaseAddress`. The Mastodon account id
 
 Every push to `master` builds and deploys straight to the `MyMastodonBots-flex` function app (`.github/workflows/master_mymastodonbots.yml`). There is no staging slot or test step. Because of `RunOnStartup`, a deployment also runs the bot.
 
-The app is on a Flex Consumption plan, because Linux Consumption doesn't support .NET 10. The .NET version is set in two places that must match: `TargetFramework` and the app's runtime version (`az functionapp runtime config set`).
+The app is on a Flex Consumption plan, because Linux Consumption doesn't support .NET 10 or later. The .NET version is set in two places that must match: `TargetFramework` and the app's runtime version (`az functionapp runtime config set`).
 
 The app reaches the `mastodonbots` storage account, for both host storage and the deployment package, through its managed identity. Don't switch it back to a connection string.
